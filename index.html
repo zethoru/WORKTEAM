@@ -1,11 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<!-- =====================================================
+     PÁGINA: INICIO
+     Responsable: Integrante 1 (Alan)
+     ===================================================== -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<!-- Hace que la página se adapte al ancho del celular -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Autos</title>
+<!-- Fuentes de Google: Chakra Petch (títulos angulares) y Barlow (texto) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<!-- Estilos compartidos por las 4 páginas -->
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    
+
+<!-- ===== MENÚ (es igual en las 4 páginas; solo cambia cuál tiene class="actual") ===== -->
+<nav>
+  <div class="caja">
+    <a href="index.html" class="logo">
+      <!-- Logo original: hexágono con las iniciales SA -->
+      <svg viewBox="0 0 36 40" aria-hidden="true"><path d="M18 1 L35 10 L35 30 L18 39 L1 30 L1 10 Z" fill="none" stroke="#ffc400" stroke-width="2.5"/><text x="18" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f2" font-family="Chakra Petch, Arial">SA</text></svg>
+      SUPER AUTOS
+    </a>
+    <!-- Botón de 3 rayas que solo aparece en celular -->
+    <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html" class="actual">Inicio</a></li>
+      <li><a href="destinos.html">Destinos</a></li>
+      <li><a href="reservas.html">Reservas</a></li>
+      <li><a href="inventarios.html">Inventarios</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== PORTADA ===== -->
+<header class="hero band" id="inicio">
+  <!-- Fondo de hexágonos dibujado con un patrón SVG -->
+  <svg class="hex" aria-hidden="true">
+    <defs>
+      <pattern id="panal" width="56" height="97" patternUnits="userSpaceOnUse">
+        <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="desvanecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="mascara"><rect width="100%" height="100%" fill="url(#desvanecer)"/></mask>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#panal)" mask="url(#mascara)"/>
+  </svg>
+
+  <div class="texto caja">
+    <h1>SUPER AUTOS</h1>
+    <p>Superdeportivos diseñados para ir más allá. Motor, diseño y velocidad en estado puro.</p>
+    <div class="botones">
+      <a href="#modelos" class="btn">Ver modelos</a>
+      <a href="destinos.html" class="btn borde">Ver destinos</a>
+    </div>
+  </div>
+  <!-- El auto principal: usamos el símbolo "deportivo" (definido en comun.js) -->
+  <svg class="auto-hero" viewBox="0 0 600 200" role="img" aria-label="Superauto Furia V12"><use href="#deportivo"/></svg>
+</header>
+
+<!-- ===== MODELOS ===== -->
+<section class="band blanca" id="modelos">
+  <div class="caja">
+    <div class="cabecera">
+      <h2>Nuestros modelos</h2>
+      <!-- Botones para filtrar por tipo de auto -->
+      <div class="filtros" id="filtros">
+        <button class="filtro activo" data-tipo="Todos">Todos</button>
+        <button class="filtro" data-tipo="Coupé">Coupé</button>
+        <button class="filtro" data-tipo="Roadster">Roadster</button>
+        <button class="filtro" data-tipo="SUV">SUV</button>
+      </div>
+    </div>
+    <!-- Aquí JavaScript pone las tarjetas -->
+    <div class="grilla" id="grilla"></div>
+    <p class="nota">Modelos y precios ficticios, creados para este proyecto.</p>
+  </div>
+</section>
+
+<!-- ===== CIFRAS DE POTENCIA ===== -->
+<section class="band" id="potencia">
+  <div class="caja">
+    <h2>Furia V12: la bestia de la casa</h2>
+    <p class="suave">Nuestro modelo insignia combina un motor V12 atmosférico con chasis de fibra de carbono para llegar a cifras de pista.</p>
+    <div class="cifras">
+      <div class="cifra"><b>V12</b><span>Motor 6,5 litros</span></div>
+      <div class="cifra"><b>830</b><span>Caballos de fuerza</span></div>
+      <div class="cifra"><b>2,8 s</b><span>De 0 a 100 km/h</span></div>
+      <div class="cifra"><b>350</b><span>Km/h de velocidad máxima</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONFIGURADOR ===== -->
+<section class="band blanca" id="configurador">
+  <div class="caja config">
+    <!-- La vitrina muestra el auto; su color cambia con JavaScript -->
+    <div class="vitrina" id="vitrina" style="color:#ffc400">
+      <svg viewBox="0 0 600 200" role="img" aria-label="Vista del auto configurado"><use href="#deportivo" id="usoConfig"/></svg>
+    </div>
+    <div class="opciones">
+      <h2>Arma tu auto</h2>
+      <h3>Modelo</h3>
+      <select id="modeloConfig" aria-label="Modelo"></select>
+      <h3>Color: <span id="nombreColor">Amarillo Sol</span></h3>
+      <div class="colores" id="colores"></div>
+      <div class="total" id="total">Bs 0</div>
+      <a href="reservas.html" class="btn">Reservar uno</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer>
+  <div class="caja">
+    <span>© 2026 Super Autos · Cochabamba, Bolivia</span>
+    <span>Proyecto académico — marca ficticia</span>
+  </div>
+</footer>
+
+<!-- Primero el código compartido, después el de esta página -->
+<script src="comun.js"></script>
+<script>
+{
+  // Colores disponibles en el configurador (con su costo extra)
+  const colores = [
+    {nombre:"Amarillo Sol",  hex:"#ffc400", extra:0},
+    {nombre:"Blanco Glaciar",hex:"#f5f5f2", extra:0},
+    {nombre:"Negro Noche",   hex:"#111111", extra:45000},
+    {nombre:"Gris Titanio",  hex:"#8a8a8a", extra:30000},
+    {nombre:"Rojo Lava",     hex:"#c8102e", extra:60000}
+  ];
+
+  // ===== MOSTRAR TARJETAS DE MODELOS =====
+  // "autos" y "bs" vienen de comun.js
+  const grilla = document.getElementById("grilla");
+  function mostrarAutos(tipo){
+    // filter: deja solo los autos del tipo elegido
+    const lista = tipo === "Todos" ? autos : autos.filter(a => a.tipo === tipo);
+    // map + join: convierte cada auto en HTML de una tarjeta
+    grilla.innerHTML = lista.map(a => `
+      <article class="tarjeta">
+        <span class="tipo">${a.tipo}</span>
+        <h3>${a.nombre}</h3>
+        <svg viewBox="0 0 600 200" style="color:${a.color}" aria-hidden="true"><use href="#${a.figura}"/></svg>
+        <div class="datos">
+          <div><b>${a.cv}</b><span>CV</span></div>
+          <div><b>${a.aceleracion} s</b><span>0–100 km/h</span></div>
+          <div><b>${a.vmax}</b><span>km/h máx.</span></div>
+        </div>
+        <span class="precio">Desde ${bs(a.precio)}</span>
+        <a href="reservas.html" class="btn">Reservar</a>
+      </article>`).join("");
+  }
+  mostrarAutos("Todos");
+
+  // Cuando se hace clic en un filtro, cambia el botón activo y vuelve a dibujar
+  document.getElementById("filtros").addEventListener("click", e => {
+    const boton = e.target.closest(".filtro");
+    if (!boton) return;
+    document.querySelectorAll(".filtro").forEach(b => b.classList.remove("activo"));
+    boton.classList.add("activo");
+    mostrarAutos(boton.dataset.tipo);
+  });
+
+  // ===== CONFIGURADOR =====
+  const modeloConfig = document.getElementById("modeloConfig");
+  modeloConfig.innerHTML = autos.map((a, i) => `<option value="${i}">${a.nombre}</option>`).join("");
+
+  let colorElegido = 0; // posición del color en el arreglo
+  const cajaColores = document.getElementById("colores");
+  cajaColores.innerHTML = colores.map((c, i) =>
+    `<button class="color${i === 0 ? " activo" : ""}" data-i="${i}" style="background:${c.hex}" aria-label="${c.nombre}"></button>`
+  ).join("");
+
+  // Actualiza el dibujo, el nombre del color y el precio total
+  function actualizarConfig(){
+    const auto = autos[modeloConfig.value];
+    const color = colores[colorElegido];
+    document.getElementById("vitrina").style.color = color.hex;                   // pinta la carrocería
+    document.getElementById("usoConfig").setAttribute("href", "#" + auto.figura); // deportivo o SUV
+    document.getElementById("nombreColor").textContent = color.nombre;
+    document.getElementById("total").textContent = bs(auto.precio + color.extra);
+  }
+
+  cajaColores.addEventListener("click", e => {
+    const b = e.target.closest(".color");
+    if (!b) return;
+    cajaColores.querySelectorAll(".color").forEach(x => x.classList.remove("activo"));
+    b.classList.add("activo");
+    colorElegido = Number(b.dataset.i);
+    actualizarConfig();
+  });
+  modeloConfig.addEventListener("change", actualizarConfig);
+  actualizarConfig();
+}
+</script>
 </body>
 </html>
